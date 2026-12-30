@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QR Master - Créez et téléchargez gratuitement vos QR codes.">
+  <title>QR Master — Générateur de QR codes</title>
+  <style>
+    :root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--brand:#2563eb;--line:#e5eaf2;--dark:#101827}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:var(--dark);color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-size:1.35rem;font-weight:800;letter-spacing:-.04em}.logo span{color:#55d6b0}
+    nav a{color:#d7deea;text-decoration:none;margin-left:22px;font-size:.94rem}
+    .hero{background:linear-gradient(135deg,#101827,#1c3765);color:white;padding:54px 6% 62px}
+    .hero-inner{max-width:1100px;margin:auto}.eyebrow{color:#75e0c2;text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;font-weight:800}
+    h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.06;margin:13px 0}.hero p{color:#cbd5e1;max-width:650px;line-height:1.7;margin:0}
+    main{max-width:1100px;margin:-28px auto 60px;padding:0 20px}
+    .workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.8fr);gap:20px;align-items:start}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 12px 35px #14213b0b}
+    h2{font-size:1.2rem;margin:0 0 18px}.field{margin-bottom:16px}.field label{display:block;font-size:.9rem;font-weight:700;margin-bottom:7px}
+    input,textarea,select{width:100%;border:1px solid #d7deea;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:white;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px #2563eb18}
+    textarea{min-height:84px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .hidden{display:none!important}.hint{font-size:.8rem;color:var(--muted);margin-top:6px}
+    button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:750;cursor:pointer}
+    .primary{background:var(--brand);color:white;width:100%;margin-top:3px}.primary:hover{background:#1d4ed8}
+    .secondary{background:#eaf0ff;color:#1d4ed8}.secondary:hover{background:#dce7ff}
+    .preview{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:350px}
+    #qrOutput{min-height:240px;width:100%;display:flex;align-items:center;justify-content:center;padding:15px}
+    #qrOutput canvas,#qrOutput img{max-width:100%;height:auto!important}
+    .placeholder{width:210px;height:210px;border:2px dashed #cbd5e1;border-radius:15px;display:grid;place-items:center;color:#94a3b8}
+    .actions{display:flex;gap:9px;width:100%;margin-top:10px}.actions button{flex:1}
+    .status{font-size:.85rem;color:var(--muted);min-height:22px;margin-top:8px}
+    .features{max-width:1100px;margin:0 auto 55px;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}.feature b{display:block;margin:9px 0 5px}.feature p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+    .plans{max-width:1100px;margin:0 auto 60px;padding:0 20px}.plans h2{text-align:center}.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .plan{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}.plan.highlight{border:2px solid #2563eb}
+    .price{font-size:2rem;font-weight:850;margin:10px 0}.plan ul{padding-left:20px;color:var(--muted);line-height:1.9}
+    footer{text-align:center;padding:25px;color:var(--muted);font-size:.85rem}
+    @media(max-width:760px){header{padding:16px 5%}nav{display:none}.hero{padding:42px 6% 54px}.workspace{grid-template-columns:1fr}.features{grid-template-columns:1fr}.plan-grid{grid-template-columns:1fr}main{margin-top:-22px}.card{padding:19px}}
+    @media(max-width:420px){.row{grid-template-columns:1fr}.actions{flex-direction:column}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">QR <span>Master</span></div>
+  <nav><a href="#generator">Générateur</a><a href="#features">Fonctionnalités</a><a href="#pricing">Offres</a></nav>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Simple • Rapide • Gratuit</div>
+    <h1>Créez votre QR code<br>en quelques secondes.</h1>
+    <p>Transformez un lien, un accès Wi-Fi, un contact ou un événement en QR code. Personnalisez-le et téléchargez-le en image.</p>
+  </div>
+</section>
+<main id="generator">
+  <div class="workspace">
+    <section class="card">
+      <h2>1. Configurez votre QR code</h2>
+      <div class="field"><label for="type">Type de QR code</label>
+        <select id="type">
+          <option value="url">Site web / URL</option><option value="text">Texte libre</option>
+          <option value="wifi">Réseau Wi-Fi</option><option value="contact">Contact (vCard)</option><option value="event">Événement</option>
+        </select>
+      </div>
+      <div id="urlFields">
+        <div class="field"><label for="url">Adresse du site web</label><input id="url" type="url" placeholder="https://exemple.com"></div>
+      </div>
+      <div id="textFields" class="hidden">
+        <div class="field"><label for="textValue">Votre texte</label><textarea id="textValue" placeholder="Écrivez votre message ici..."></textarea></div>
+      </div>
+      <div id="wifiFields" class="hidden">
+        <div class="field"><label for="ssid">Nom du réseau (SSID)</label><input id="ssid" placeholder="Mon Wi-Fi"></div>
+        <div class="row">
+          <div class="field"><label for="wifiPassword">Mot de passe Wi-Fi</label><input id="wifiPassword" type="password" placeholder="Mot de passe"></div>
+          <div class="field"><label for="encryption">Sécurité</label><select id="encryption"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">Aucune</option></select></div>
+        </div>
+        <div class="hint">Le QR code contient les informations Wi-Fi saisies. Partagez-le uniquement avec les personnes souhaitées.</div>
+      </div>
+      <div id="contactFields" class="hidden">
+        <div class="row"><div class="field"><label for="firstName">Prénom</label><input id="firstName" placeholder="Marie"></div><div class="field"><label for="lastName">Nom</label><input id="lastName" placeholder="Dupont"></div></div>
+        <div class="field"><label for="phone">Téléphone</label><input id="phone" type="tel" placeholder="+33 6 00 00 00 00"></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="marie@exemple.com"></div>
+        <div class="field"><label for="company">Entreprise (facultatif)</label><input id="company" placeholder="Mon entreprise"></div>
+      </div>
+      <div id="eventFields" class="hidden">
+        <div class="field"><label for="eventName">Nom de l'événement</label><input id="eventName" placeholder="Conférence numérique"></div>
+        <div class="field"><label for="eventDate">Date et heure</label><input id="eventDate" type="datetime-local"></div>
+        <div class="field"><label for="eventPlace">Lieu</label><input id="eventPlace" placeholder="Paris, France"></div>
+        <div class="field"><label for="eventDetails">Description (facultatif)</label><textarea id="eventDetails" placeholder="Informations complémentaires"></textarea></div>
+      </div>
+      <h2 style="margin-top:22px">2. Personnalisez</h2>
+      <div class="row">
+        <div class="field"><label for="darkColor">Couleur du QR code</label><input id="darkColor" type="color" value="#111827" style="height:46px;padding:5px"></div>
+        <div class="field"><label for="lightColor">Couleur du fond</label><input id="lightColor" type="color" value="#ffffff" style="height:46px;padding:5px"></div>
+      </div>
+      <div class="field"><label for="size">Taille de l'image</label><select id="size"><option value="200">Petite — 200 px</option><option value="300" selected>Moyenne — 300 px</option><option value="500">Grande — 500 px</option></select></div>
+      <button class="primary" id="generate">Générer mon QR code</button>
+    </section>
+    <aside class="card preview">
+      <h2>Votre aperçu</h2>
+      <div id="qrOutput"><div class="placeholder">Votre QR code<br>apparaîtra ici</div></div>
+      <div class="status" id="status" aria-live="polite">Remplissez les champs puis cliquez sur Générer.</div>
+      <div class="actions"><button class="secondary" id="download" disabled>Télécharger PNG</button><button class="secondary" id="reset">Réinitialiser</button></div>
+      <p class="hint">Conseil : testez le QR code avec votre téléphone avant de l'imprimer.</p>
+    </aside>
+  </div>
+</main>
+<section class="features" id="features">
+  <div class="feature"><div>🌐</div><b>Plusieurs formats</b><p>Créez des QR codes pour les sites web, le Wi-Fi, les contacts, les événements et les textes.</p></div>
+  <div class="feature"><div>🎨</div><b>Personnalisation</b><p>Choisissez les couleurs et la taille de votre QR code pour l'adapter à votre projet.</p></div>
+  <div class="feature"><div>⬇️</div><b>Téléchargement facile</b><p>Exportez votre QR code au format PNG pour le partager ou l'imprimer.</p></div>
+</section>
+<section class="plans" id="pricing">
+  <h2>Des offres simples</h2>
+  <div class="plan-grid">
+    <div class="plan"><b>Gratuit</b><div class="price">0 €</div><ul><li>QR codes statiques</li><li>Personnalisation des couleurs</li><li>Téléchargement PNG</li></ul></div>
+    <div class="plan highlight"><b>Premium — idée d'évolution</b><div class="price">À définir</div><ul><li>Modèles et designs avancés</li><li>QR codes avec logo</li><li>QR codes dynamiques</li><li>Statistiques de scans</li></ul><p class="hint">Cette offre est une proposition : aucun paiement ni compte Premium n'est activé dans cette première version.</p></div>
+  </div>
+</section>
+<footer>© 2026 QR Master — Créé pour rendre le partage plus simple.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const type = $('type'), output = $('qrOutput'), status = $('status'), download = $('download');
+  const groups = {url:'urlFields',text:'textFields',wifi:'wifiFields',contact:'contactFields',event:'eventFields'};
+  let generated = false;
+
+  function showFields(){
+    Object.entries(groups).forEach(([key,id]) => $(id).classList.toggle('hidden', type.value !== key));
+    output.innerHTML = '<div class="placeholder">Votre QR code<br>apparaîtra ici</div>';
+    status.textContent = 'Configurez votre contenu puis générez le QR code.';
+    download.disabled = true; generated = false;
+  }
+  function value(id){ return $(id).value.trim(); }
+  function escapeWifi(s){ return s.replace(/([\\;,:"])/g, '\\$1'); }
+  function buildPayload(){
+    switch(type.value){
+      case 'url': {
+        let v = value('url');
+        if(!v) throw new Error('Entrez une adresse de site web.');
+        if(!/^https?:\/\//i.test(v)) v = 'https://' + v;
+        try { new URL(v); } catch { throw new Error('Cette adresse web ne semble pas valide.'); }
+        return v;
+      }
+      case 'text': {
+        const v = value('textValue'); if(!v) throw new Error('Entrez un texte à encoder.'); return v;
+      }
+      case 'wifi': {
+        const ssid = value('ssid'); if(!ssid) throw new Error('Entrez le nom du réseau Wi-Fi.');
+        const security = $('encryption').value;
+        const pass = value('wifiPassword');
+        if(security !== 'nopass' && !pass) throw new Error('Entrez le mot de passe Wi-Fi.');
+        return `WIFI:T:${security};S:${escapeWifi(ssid)};P:${escapeWifi(pass)};;`;
+      }
+      case 'contact': {
+        const first = value('firstName'), last = value('lastName');
+        if(!first && !last && !value('phone') && !value('email')) throw new Error('Ajoutez au moins un élément de contact.');
+        return `BEGIN:VCARD\nVERSION:3.0\nN:${last};${first}\nFN:${first} ${last}\nORG:${value('company')}\nTEL:${value('phone')}\nEMAIL:${value('email')}\nEND:VCARD`;
+      }
+      case 'event': {
+        const name = value('eventName'); if(!name) throw new Error("Entrez le nom de l'événement.");
+        const date = value('eventDate');
+        return `ÉVÉNEMENT: ${name}\nDATE: ${date || 'À définir'}\nLIEU: ${value('eventPlace')}\nDÉTAILS: ${value('eventDetails')}`;
+      }
+    }
+  }
+  function generate(){
+    if(typeof QRCode === 'undefined'){status.textContent='La bibliothèque QR code ne s’est pas chargée. Vérifiez votre connexion Internet.';return;}
+    try{
+      const payload = buildPayload(), size = Number($('size').value);
+      output.innerHTML = '';
+      new QRCode(output, {text:payload,width:size,height:size,colorDark:$('darkColor').value,colorLight:$('lightColor').value,correctLevel:QRCode.CorrectLevel.H});
+      status.textContent = 'QR code généré ! Scannez-le pour vérifier son contenu.';
+      download.disabled = false; generated = true;
+    }catch(err){status.textContent = err.message;download.disabled = true;generated = false;}
+  }
+  function downloadPng(){
+    if(!generated) return;
+    const canvas = output.querySelector('canvas');
+    const img = output.querySelector('img');
+    let url;
+    if(canvas) url = canvas.toDataURL('image/png');
+    else if(img && img.src) url = img.src;
+    else {status.textContent='Impossible de préparer le téléchargement.';return;}
+    const a=document.createElement('a');a.href=url;a.download='qr-master.png';document.body.appendChild(a);a.click();a.remove();
+  }
+  function reset(){
+    document.querySelectorAll('input').forEach(el=>{if(el.type==='color') return; el.value='';});
+    $('darkColor').value='#111827';$('lightColor').value='#ffffff';$('size').value='300';$('encryption').value='WPA';type.value='url';showFields();
+  }
+  type.addEventListener('change',showFields);
+  $('generate').addEventListener('click',generate);
+  download.addEventListener('click',downloadPng);
+  $('reset').addEventListener('click',reset);
+})();
+</script>
+</body>
+</html>
